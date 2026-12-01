@@ -1,24 +1,9 @@
+import validateWebhookUrl from "./request-options/webhook-url.mjs";
+
 const MAX_RETRIES = 10;
-const WEBHOOK_PATH = /^\/api(?:\/v\d+)?\/webhooks\/[^/]+\/[^/]+\/?$/;
 
 function validateOptions({ body, url, maxRetries, fetchFn, timeoutMs, signal }) {
-  if (!url || typeof url !== "string") throw new Error("A valid webhook URL is required.");
-  try {
-    const target = new URL(url);
-    if (
-      target.protocol !== "https:" ||
-      target.hostname !== "discord.com" ||
-      target.port !== "" ||
-      target.username !== "" ||
-      target.password !== "" ||
-      /%2f|%5c/i.test(target.pathname) ||
-      !WEBHOOK_PATH.test(target.pathname)
-    ) {
-      throw new Error("Unsupported webhook URL scheme.");
-    }
-  } catch {
-    throw new Error("A valid webhook URL is required.");
-  }
+  validateWebhookUrl(url);
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     throw new Error("A valid body object is required.");
   }

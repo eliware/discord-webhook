@@ -16,6 +16,7 @@ test("returns zero for a past HTTP date and null for invalid dates", () => {
   jest.spyOn(Date, "now").mockReturnValue(Date.parse("Wed, 21 Oct 2015 07:29:00 GMT"));
   expect(parseRetryDate("Wed, 21 Oct 2015 07:28:00 GMT")).toBe(0);
   expect(parseRetryDate("not a date")).toBeNull();
+  expect(parseRetryDate(undefined)).toBeNull();
   expect(parseRetryDate("Wed, 21 Oct 2015 99:28:00 GMT")).toBeNull();
   expect(parseRetryDate("Tue, 21 Oct 2015 07:28:00 GMT")).toBeNull();
 });

@@ -1,0 +1,30 @@
+const WEEKDAYS = new Map([
+  ["Sun", "Sunday"],
+  ["Mon", "Monday"],
+  ["Tue", "Tuesday"],
+  ["Wed", "Wednesday"],
+  ["Thu", "Thursday"],
+  ["Fri", "Friday"],
+  ["Sat", "Saturday"],
+]);
+
+function validateRetryDate({ weekday, day, month, year, time }) {
+  const weekdayName = WEEKDAYS.get(weekday.slice(0, 3));
+  const [hours, minutes, seconds] = time.split(":").map(Number);
+  if (hours > 23 || minutes > 59 || seconds > 59) return null;
+  const date = Date.parse(
+    `${weekdayName}, ${String(day).padStart(2, "0")} ${month} ${year} ${time} GMT`,
+  );
+  if (!Number.isFinite(date)) return null;
+  const parsed = new Date(date);
+  if (
+    parsed.getUTCDate() !== day ||
+    parsed.getUTCFullYear() !== year ||
+    WEEKDAYS.get(parsed.toUTCString().slice(0, 3)) !== weekdayName
+  ) {
+    return null;
+  }
+  return Math.max(0, date - Date.now());
+}
+
+export default validateRetryDate;
