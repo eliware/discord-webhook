@@ -1,11 +1,10 @@
 // Example usage for @eliware/discord-webhook.
 import { sendMessage } from "@eliware/discord-webhook";
 
-const url = "https://discord.com/api/webhooks/your-webhook-id/your-webhook-token";
 const body = { content: "Hello from discord-webhook!" };
 
 try {
-  const response = await sendMessage({ url, body });
+  const response = await sendMessage({ body });
   if (response.ok) {
     console.log("Message sent successfully!");
   } else {

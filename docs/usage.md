@@ -45,7 +45,7 @@ Call `response.json()` to read the created message when `wait` is `true`.
 The function rejects with an `Error` when local validation fails, the request fails, or Discord returns an HTTP error.
 Catch the error when the application must show a failure message.
 
-The package sends one `POST` request with a JSON body. It does not create a Discord client or keep a connection open.
+The package sends a `POST` request with a JSON body. It does not create a Discord client or keep a connection open.
 Read the response body only when `wait` is `true`. Discord returns an empty response by default.
 
 ## Public API

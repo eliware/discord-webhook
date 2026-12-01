@@ -37,11 +37,12 @@ Run `npm install @eliware/discord-webhook`. Set `DISCORD_WEBHOOK` or pass the UR
 
 ## Usage
 
-Read the [usage guide](docs/usage.md) for setup and API options. Read [release notes](RELEASE_NOTES.md) for changes.
+Read the [documentation index](docs/README.md) for guides. Read [release notes](RELEASE_NOTES.md) for changes.
 
 ## Development
 
-Read [specifications](specs/README.md) for repository requirements.
+Read [specifications](specs/README.md) for contribution requirements.
+Read [AGENTS.md](AGENTS.md) for development and validation commands.
 
 ## Testing
 
@@ -57,27 +58,12 @@ Keep webhook URLs and tokens private.
 
 ## API
 
-The package exports `sendMessage`, `validateWebhookBody`, and `DISCORD_LIMITS` from `src/index.mjs`.
-TypeScript declarations are in `src/index.d.ts`. Read the [documentation index](docs/README.md) and [usage guide](docs/usage.md) for API details.
+The package exports `sendMessage`, `validateWebhookBody`, and `DISCORD_LIMITS`.
+It includes TypeScript declarations. Read the [usage guide](docs/usage.md) for API details.
 
 ## Packaging
 
-The npm package includes these paths:
-
-- `src/`
-- `docs/`
-- `README.md`
-- `AGENTS.md`
-- `LICENSE`
-- `RELEASE_NOTES.md`
-- `examples/`
-- `specs/`
-- `.env.example`
-
-Use numeric `MAJOR.MINOR.PATCH` versions and matching `v<version>` tags.
-The npm workflow tests a matching tag and publishes with provenance.
-Eli approves each release candidate. Operations hands an approved candidate to DevOps for publication.
-Run `npm run pack` to check package contents.
+The npm package includes its TypeScript declarations and user guides.
 
 ## Examples
 
