@@ -4,12 +4,19 @@
 
 ### Changed
 
-- Replace `@eliware/log` with the `@eliware/common/log` entry point.
-- Import logger types from `@eliware/common/log` while preserving the public `WebhookLogger` type.
-- Update logger setup instructions to use `@eliware/common/log`.
-- Upgrade `@eliware/common` and `@eliware/test` to 16.0.0.
+- Replace `@eliware/log` with `@eliware/common` 16 and upgrade `@eliware/test` to 16.
+- Import logger types from `@eliware/common/log` and preserve the public `WebhookLogger` type.
 - Set the package version to 16.0.0 and the directive version to 16.0.
-- Refresh the npm dependency tree.
+- Refresh the npm dependency tree and use default exports for internal source modules.
+- Keep named exports from the package entry point and preserve the public JavaScript API.
+- Split webhook URL checks and HTTP date validation into focused modules.
+- Update logger setup guidance to use `@eliware/common/log` for applications and libraries.
+- Update the example to read `DISCORD_WEBHOOK` and correct the request-count description.
+- Remove internal release procedures from the README and tighten environment-file ignore rules.
+
+### Migration
+
+- Install `@eliware/common` directly and import `createLogger` from `@eliware/common/log`.
 
 ## 15.0.1 — 2026-10-26
 
