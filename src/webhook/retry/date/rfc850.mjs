@@ -1,4 +1,4 @@
-export function parseRfc850(value, currentYear) {
+function parseRfc850(value, currentYear) {
   const match = value.match(
     /^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday), (\d{2})-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-(\d{2}) (\d{2}:\d{2}:\d{2}) GMT$/,
   );
@@ -13,3 +13,5 @@ export function parseRfc850(value, currentYear) {
     time: match[5],
   };
 }
+
+export default parseRfc850;

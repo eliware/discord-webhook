@@ -1,4 +1,4 @@
-export function createAbortControl(timeoutMs, callerSignal) {
+function createAbortControl(timeoutMs, callerSignal) {
   const controller = new AbortController();
   let rejectAbort;
   const aborted = new Promise((_, reject) => {
@@ -24,3 +24,5 @@ export function createAbortControl(timeoutMs, callerSignal) {
     },
   };
 }
+
+export default createAbortControl;

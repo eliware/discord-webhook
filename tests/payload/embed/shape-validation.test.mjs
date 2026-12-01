@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateEmbedShape } from "../../../src/payload/embed/shape-validation.mjs";
+import validateEmbedShape from "../../../src/payload/embed/shape-validation.mjs";
 
 test("rejects malformed embeds and field objects", () => {
   expect(() => validateEmbedShape([], 0)).toThrow(/embed 1 must be an object/);

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
-import { createAbortControl } from "../../../src/webhook/transport/abort-control.mjs";
+import createAbortControl from "../../../src/webhook/transport/abort-control.mjs";
 
 beforeEach(() => jest.useFakeTimers());
 afterEach(() => jest.useRealTimers());

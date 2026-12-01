@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { getEmbedTextLength } from "../../../src/payload/embed/text.mjs";
+import getEmbedTextLength from "../../../src/payload/embed/text.mjs";
 
 test("counts text in embed properties and fields", () => {
   expect(

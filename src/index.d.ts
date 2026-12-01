@@ -1,3 +1,5 @@
+import type { LoggerWithConfiguredLevels } from "@eliware/common/log";
+
 export interface DiscordEmbed {
   title?: string;
   description?: string;
@@ -34,15 +36,7 @@ export interface SendMessageParams {
   threadName?: string;
   logger?: WebhookLogger;
 }
-export interface WebhookLogger {
-  error?: (message: string, context?: Record<string, unknown>) => unknown;
-  warn?: (message: string, context?: Record<string, unknown>) => unknown;
-  info?: (message: string, context?: Record<string, unknown>) => unknown;
-  http?: (message: string, context?: Record<string, unknown>) => unknown;
-  verbose?: (message: string, context?: Record<string, unknown>) => unknown;
-  debug?: (message: string, context?: Record<string, unknown>) => unknown;
-  silly?: (message: string, context?: Record<string, unknown>) => unknown;
-}
+export interface WebhookLogger extends LoggerWithConfiguredLevels {}
 export declare const DISCORD_LIMITS: Readonly<{
   content: 2000;
   embeds: 10;

@@ -1,4 +1,4 @@
-export function readAbortable(value, signal) {
+function readAbortable(value, signal) {
   return new Promise((resolve, reject) => {
     const cleanup = () => signal.removeEventListener("abort", onAbort);
     const onAbort = () => {
@@ -21,3 +21,5 @@ export function readAbortable(value, signal) {
     );
   });
 }
+
+export default readAbortable;

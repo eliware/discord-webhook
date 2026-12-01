@@ -1,6 +1,6 @@
-import { parseImfFixdate } from "./date/imf-fixdate.mjs";
-import { parseRfc850 } from "./date/rfc850.mjs";
-import { parseAsctime } from "./date/asctime.mjs";
+import parseImfFixdate from "./date/imf-fixdate.mjs";
+import parseRfc850 from "./date/rfc850.mjs";
+import parseAsctime from "./date/asctime.mjs";
 
 const WEEKDAYS = new Map([
   ["Sun", "Sunday"],
@@ -12,7 +12,7 @@ const WEEKDAYS = new Map([
   ["Sat", "Saturday"],
 ]);
 
-export function parseRetryDate(value) {
+function parseRetryDate(value) {
   if (typeof value !== "string") return null;
   const currentYear = new Date(Date.now()).getUTCFullYear();
   const parts = parseImfFixdate(value) ?? parseRfc850(value, currentYear) ?? parseAsctime(value);
@@ -36,3 +36,5 @@ export function parseRetryDate(value) {
   }
   return Math.max(0, date - Date.now());
 }
+
+export default parseRetryDate;

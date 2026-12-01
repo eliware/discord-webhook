@@ -1,8 +1,8 @@
-import { readResponse } from "./response.mjs";
-import { writeLog } from "../logging.mjs";
-import { createAbortControl } from "./transport/abort-control.mjs";
+import readResponse from "./response.mjs";
+import writeLog from "../logging.mjs";
+import createAbortControl from "./transport/abort-control.mjs";
 
-export async function requestOnce(target, { body, fetchFn, timeoutMs, signal, logger }) {
+async function requestOnce(target, { body, fetchFn, timeoutMs, signal, logger }) {
   const abortControl = createAbortControl(timeoutMs, signal);
   try {
     if (abortControl.signal.aborted) return await abortControl.aborted;
@@ -28,3 +28,5 @@ export async function requestOnce(target, { body, fetchFn, timeoutMs, signal, lo
     abortControl.cleanup();
   }
 }
+
+export default requestOnce;

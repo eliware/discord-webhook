@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { readAbortable } from "../../../src/webhook/body-reader/abortable.mjs";
+import readAbortable from "../../../src/webhook/body-reader/abortable.mjs";
 
 test("rejects when the caller cancels a pending read", async () => {
   const controller = new AbortController();

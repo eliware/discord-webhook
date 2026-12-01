@@ -1,6 +1,6 @@
 const stringLength = (value) => (typeof value === "string" ? value.length : 0);
 
-export function getEmbedTextLength(embed) {
+function getEmbedTextLength(embed) {
   return (
     stringLength(embed.title) +
     stringLength(embed.description) +
@@ -12,3 +12,5 @@ export function getEmbedTextLength(embed) {
     )
   );
 }
+
+export default getEmbedTextLength;

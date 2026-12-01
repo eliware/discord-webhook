@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { DISCORD_LIMITS } from "../src/limits.mjs";
+import DISCORD_LIMITS from "../src/limits.mjs";
 
 test("defines Discord webhook limits", () => {
   expect(DISCORD_LIMITS).toEqual(

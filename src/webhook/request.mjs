@@ -1,8 +1,8 @@
-import { requestOnce } from "./transport.mjs";
-import { writeLog } from "../logging.mjs";
-import { waitForRetry } from "./retry/wait.mjs";
+import requestOnce from "./transport.mjs";
+import writeLog from "../logging.mjs";
+import waitForRetry from "./retry/wait.mjs";
 
-export async function requestWithRetries(target, options) {
+async function requestWithRetries(target, options) {
   let attempt = 0;
   while (attempt <= options.maxRetries) {
     writeLog(options.logger, "verbose", "webhook.request.attempt", { attempt: attempt + 1 });
@@ -35,3 +35,5 @@ export async function requestWithRetries(target, options) {
   });
   throw new Error("Rate limit retry count exceeded.");
 }
+
+export default requestWithRetries;

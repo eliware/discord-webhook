@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateEmbed } from "../../../src/payload/embed/validation.mjs";
+import validateEmbed from "../../../src/payload/embed/validation.mjs";
 
 test("accepts a valid embed", () => {
   expect(

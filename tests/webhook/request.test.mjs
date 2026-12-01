@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
-import { requestWithRetries } from "../../src/webhook/request.mjs";
+import requestWithRetries from "../../src/webhook/request.mjs";
 
 const MAX_TIMER_DELAY = 2_147_483_647;
 

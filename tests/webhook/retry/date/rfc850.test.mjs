@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { parseRfc850 } from "../../../../src/webhook/retry/date/rfc850.mjs";
+import parseRfc850 from "../../../../src/webhook/retry/date/rfc850.mjs";
 
 test("maps two-digit years to the nearest valid century", () => {
   expect(parseRfc850("Friday, 21-Oct-77 07:28:00 GMT", 2026)).toEqual({

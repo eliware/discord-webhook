@@ -1,4 +1,6 @@
-export function writeLog(logger, level, event, context = {}) {
+function writeLog(logger, level, event, context = {}) {
   const method = logger?.[level];
   if (typeof method === "function") method.call(logger, event, context);
 }
+
+export default writeLog;

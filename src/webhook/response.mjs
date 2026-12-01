@@ -1,8 +1,8 @@
-import { readBody } from "./body-reader.mjs";
-import { getRetryDelay } from "./retry/delay.mjs";
-import { throwHttpError } from "./http-error.mjs";
+import readBody from "./body-reader.mjs";
+import getRetryDelay from "./retry/delay.mjs";
+import throwHttpError from "./http-error.mjs";
 
-export async function readResponse(response, signal) {
+async function readResponse(response, signal) {
   if (response.status === 429) {
     let body = "";
     try {
@@ -17,3 +17,5 @@ export async function readResponse(response, signal) {
   }
   return { response, retryAfter: null };
 }
+
+export default readResponse;

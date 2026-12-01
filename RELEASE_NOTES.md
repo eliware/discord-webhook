@@ -1,5 +1,16 @@
 # Release Notes
 
+## 16.0.0 — 2026-12-01
+
+### Changed
+
+- Replace `@eliware/log` with the `@eliware/common/log` entry point.
+- Import logger types from `@eliware/common/log` while preserving the public `WebhookLogger` type.
+- Update logger setup instructions to use `@eliware/common/log`.
+- Upgrade `@eliware/common` and `@eliware/test` to 16.0.0.
+- Set the package version to 16.0.0 and the directive version to 16.0.
+- Refresh the npm dependency tree.
+
 ## 15.0.1 — 2026-10-26
 
 ### Changed

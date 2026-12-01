@@ -100,7 +100,7 @@ The supported levels are `error`, `warn`, `info`, `http`, `verbose`, `debug`, an
 The package skips a level when the logger does not provide its method.
 
 Install a logger package as a direct dependency of your project. A direct dependency is a package that your project lists in its own `package.json`.
-The `@eliware/discord-webhook` dependency on `@eliware/log` does not make `@eliware/log` a direct dependency of your project.
+The `@eliware/discord-webhook` dependency on `@eliware/common` does not make `@eliware/common` a direct dependency of your project.
 
 ### Application projects
 
@@ -110,10 +110,10 @@ Use `@eliware/common` to create a logger in an application. Install both package
 npm install @eliware/discord-webhook @eliware/common
 ```
 
-Import `createLogger` from `@eliware/common`:
+Import `createLogger` from `@eliware/common/log`:
 
 ```js
-import { createLogger } from "@eliware/common";
+import { createLogger } from "@eliware/common/log";
 import { sendMessage } from "@eliware/discord-webhook";
 
 const logger = createLogger({ format: "json", level: "http" });
@@ -122,16 +122,16 @@ await sendMessage({ body: { content: "Deployment completed." }, logger });
 
 ### Library projects
 
-Use `@eliware/log` to create a logger in a library. Install both packages:
+Use `@eliware/common` to create a logger in a library. Install both packages:
 
 ```sh
-npm install @eliware/discord-webhook @eliware/log
+npm install @eliware/discord-webhook @eliware/common
 ```
 
-Import `createLogger` from `@eliware/log`:
+Import `createLogger` from `@eliware/common/log`:
 
 ```js
-import { createLogger } from "@eliware/log";
+import { createLogger } from "@eliware/common/log";
 import { sendMessage } from "@eliware/discord-webhook";
 
 const logger = createLogger({ format: "json", level: "http" });

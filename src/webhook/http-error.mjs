@@ -1,6 +1,6 @@
-import { readBody } from "./body-reader.mjs";
+import readBody from "./body-reader.mjs";
 
-export async function throwHttpError(response, signal) {
+async function throwHttpError(response, signal) {
   let detail = "";
   try {
     detail = await readBody(response, signal);
@@ -11,3 +11,5 @@ export async function throwHttpError(response, signal) {
     `Discord webhook request failed (${response.status})${detail ? `: ${detail}` : ""}`,
   );
 }
+
+export default throwHttpError;

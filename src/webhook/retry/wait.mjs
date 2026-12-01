@@ -1,6 +1,6 @@
 const MAX_TIMER_DELAY = 2_147_483_647;
 
-export function waitForRetry(waitMs, signal) {
+function waitForRetry(waitMs, signal) {
   return new Promise((resolve, reject) => {
     let timerId;
     let remaining = waitMs;
@@ -31,3 +31,5 @@ export function waitForRetry(waitMs, signal) {
     schedule();
   });
 }
+
+export default waitForRetry;

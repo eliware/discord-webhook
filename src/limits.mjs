@@ -1,4 +1,4 @@
-export const DISCORD_LIMITS = Object.freeze({
+const DISCORD_LIMITS = Object.freeze({
   content: 2000,
   embeds: 10,
   title: 256,
@@ -10,3 +10,5 @@ export const DISCORD_LIMITS = Object.freeze({
   authorName: 256,
   totalEmbedText: 6000,
 });
+
+export default DISCORD_LIMITS;

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
-import { waitForRetry } from "../../../src/webhook/retry/wait.mjs";
+import waitForRetry from "../../../src/webhook/retry/wait.mjs";
 
 beforeEach(() => jest.useFakeTimers());
 afterEach(() => jest.useRealTimers());

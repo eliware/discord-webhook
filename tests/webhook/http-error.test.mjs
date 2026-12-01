@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { throwHttpError } from "../../src/webhook/http-error.mjs";
+import throwHttpError from "../../src/webhook/http-error.mjs";
 
 test("includes the response body in an HTTP error", async () => {
   const response = { status: 400, text: async () => "bad payload" };

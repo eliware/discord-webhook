@@ -1,4 +1,4 @@
-export function parseAsctime(value) {
+function parseAsctime(value) {
   const match = value.match(
     /^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2}| \d) (\d{2}:\d{2}:\d{2}) (\d{4})$/,
   );
@@ -11,3 +11,5 @@ export function parseAsctime(value) {
     time: match[4],
   };
 }
+
+export default parseAsctime;

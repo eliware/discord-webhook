@@ -1,7 +1,7 @@
 const MAX_RETRIES = 10;
 const WEBHOOK_PATH = /^\/api(?:\/v\d+)?\/webhooks\/[^/]+\/[^/]+\/?$/;
 
-export function validateOptions({ body, url, maxRetries, fetchFn, timeoutMs, signal }) {
+function validateOptions({ body, url, maxRetries, fetchFn, timeoutMs, signal }) {
   if (!url || typeof url !== "string") throw new Error("A valid webhook URL is required.");
   try {
     const target = new URL(url);
@@ -31,3 +31,5 @@ export function validateOptions({ body, url, maxRetries, fetchFn, timeoutMs, sig
   }
   if (signal?.aborted) throw new Error("Webhook request aborted.");
 }
+
+export default validateOptions;

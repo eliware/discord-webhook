@@ -1,5 +1,5 @@
 import { afterEach, expect, jest, test } from "@jest/globals";
-import { getRetryDelay } from "../../../src/webhook/retry/delay.mjs";
+import getRetryDelay from "../../../src/webhook/retry/delay.mjs";
 
 afterEach(() => jest.restoreAllMocks());
 

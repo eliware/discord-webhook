@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateWebhookBody } from "../src/validate-webhook-body.mjs";
+import validateWebhookBody from "../src/validate-webhook-body.mjs";
 
 test("accepts valid webhook payloads", () => {
   expect(

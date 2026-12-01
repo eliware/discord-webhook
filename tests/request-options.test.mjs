@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateOptions } from "../src/request-options.mjs";
+import validateOptions from "../src/request-options.mjs";
 
 const validOptions = {
   body: {},

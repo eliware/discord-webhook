@@ -1,7 +1,7 @@
-import { DISCORD_LIMITS } from "../../limits.mjs";
-import { validateEmbedShape } from "./shape-validation.mjs";
+import DISCORD_LIMITS from "../../limits.mjs";
+import validateEmbedShape from "./shape-validation.mjs";
 
-export function validateEmbed(embed, index) {
+function validateEmbed(embed, index) {
   validateEmbedShape(embed, index);
   const check = (value, limit, name) => {
     if (value !== undefined && typeof value !== "string") {
@@ -25,3 +25,5 @@ function validateFieldText(fields, index, check) {
     check(field.value, DISCORD_LIMITS.fieldValue, `field ${fieldIndex + 1} value`);
   }
 }
+
+export default validateEmbed;

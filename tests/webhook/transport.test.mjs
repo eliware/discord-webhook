@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
-import { requestOnce } from "../../src/webhook/transport.mjs";
+import requestOnce from "../../src/webhook/transport.mjs";
 
 beforeEach(() => jest.useFakeTimers());
 afterEach(() => jest.useRealTimers());

@@ -148,6 +148,11 @@ generated/
 artifacts/
 test-results/
 .env*
-!.env*.example
+!.env.example
 .DS_Store
 Thumbs.db
+
+# Shared repository rules
+.env*
+!.env.example
+!**/.env.example

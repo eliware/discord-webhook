@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { parseAsctime } from "../../../../src/webhook/retry/date/asctime.mjs";
+import parseAsctime from "../../../../src/webhook/retry/date/asctime.mjs";
 
 test("parses an asctime date with a space-padded day", () => {
   expect(parseAsctime("Wed Oct  7 07:28:00 2015")).toEqual({

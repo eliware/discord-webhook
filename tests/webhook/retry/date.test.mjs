@@ -1,5 +1,5 @@
 import { afterEach, expect, jest, test } from "@jest/globals";
-import { parseRetryDate } from "../../../src/webhook/retry/date.mjs";
+import parseRetryDate from "../../../src/webhook/retry/date.mjs";
 
 afterEach(() => jest.restoreAllMocks());
 

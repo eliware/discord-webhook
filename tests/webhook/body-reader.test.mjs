@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { readBody } from "../../src/webhook/body-reader.mjs";
+import readBody from "../../src/webhook/body-reader.mjs";
 
 test("reads a response body without a signal", async () => {
   const response = { text: async () => "response body" };

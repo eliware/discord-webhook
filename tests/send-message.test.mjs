@@ -1,4 +1,4 @@
-import { sendMessage } from "../src/send-message.mjs";
+import sendMessage from "../src/send-message.mjs";
 import { afterEach, beforeEach, expect, jest, test } from "@jest/globals";
 
 beforeEach(() => jest.useFakeTimers());

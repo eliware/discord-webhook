@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { parseRetrySeconds } from "../../../src/webhook/retry/seconds.mjs";
+import parseRetrySeconds from "../../../src/webhook/retry/seconds.mjs";
 
 test("converts valid seconds to milliseconds", () => {
   expect(parseRetrySeconds("2.5")).toBe(2500);

@@ -1,7 +1,7 @@
-import { parseRetrySeconds } from "./seconds.mjs";
-import { parseRetryDate } from "./date.mjs";
+import parseRetrySeconds from "./seconds.mjs";
+import parseRetryDate from "./date.mjs";
 
-export function getRetryDelay(response, body) {
+function getRetryDelay(response, body) {
   const header = response.headers?.get?.("retry-after");
   const headerDelay = parseRetrySeconds(header) ?? parseRetryDate(header);
   if (headerDelay !== null) return headerDelay;
@@ -11,3 +11,5 @@ export function getRetryDelay(response, body) {
   } catch {}
   return 1000;
 }
+
+export default getRetryDelay;

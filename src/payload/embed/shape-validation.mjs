@@ -1,6 +1,6 @@
-import { DISCORD_LIMITS } from "../../limits.mjs";
+import DISCORD_LIMITS from "../../limits.mjs";
 
-export function validateEmbedShape(embed, index) {
+function validateEmbedShape(embed, index) {
   if (!embed || typeof embed !== "object" || Array.isArray(embed)) {
     throw new Error(`Discord embed ${index + 1} must be an object.`);
   }
@@ -29,3 +29,5 @@ function validateFieldsShape(fields, index) {
     }
   }
 }
+
+export default validateEmbedShape;

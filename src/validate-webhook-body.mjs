@@ -1,9 +1,9 @@
-import { DISCORD_LIMITS } from "./limits.mjs";
-import { validateEmbed } from "./payload/embed/validation.mjs";
-import { getEmbedTextLength } from "./payload/embed/text.mjs";
+import DISCORD_LIMITS from "./limits.mjs";
+import validateEmbed from "./payload/embed/validation.mjs";
+import getEmbedTextLength from "./payload/embed/text.mjs";
 
 /** Validate payloads against Discord limits before making a network request. */
-export function validateWebhookBody(body) {
+function validateWebhookBody(body) {
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     throw new Error("Discord webhook body must be an object.");
   }
@@ -39,3 +39,5 @@ export function validateWebhookBody(body) {
   }
   return true;
 }
+
+export default validateWebhookBody;

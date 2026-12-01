@@ -1,5 +1,5 @@
 import { expect, test, jest } from "@jest/globals";
-import { writeLog } from "../src/logging.mjs";
+import writeLog from "../src/logging.mjs";
 
 test("writes an event and its context to the requested level", () => {
   const logger = { info: jest.fn() };

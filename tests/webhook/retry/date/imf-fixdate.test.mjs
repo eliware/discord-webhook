@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { parseImfFixdate } from "../../../../src/webhook/retry/date/imf-fixdate.mjs";
+import parseImfFixdate from "../../../../src/webhook/retry/date/imf-fixdate.mjs";
 
 test("parses IMF-fixdate fields", () => {
   expect(parseImfFixdate("Wed, 21 Oct 2015 07:28:00 GMT")).toEqual({

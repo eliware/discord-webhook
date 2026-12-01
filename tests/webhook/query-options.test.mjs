@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { addQueryOptions } from "../../src/webhook/query-options.mjs";
+import addQueryOptions from "../../src/webhook/query-options.mjs";
 
 test("adds wait and thread ID query options", () => {
   const target = new URL("https://test/hook");
