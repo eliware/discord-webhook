@@ -16,3 +16,7 @@ test("counts text in embed properties and fields", () => {
 test("ignores non-string optional text", () => {
   expect(getEmbedTextLength({ title: 42, fields: [{ name: null, value: false }] })).toBe(0);
 });
+
+test("counts trimmed Unicode code points", () => {
+  expect(getEmbedTextLength({ title: "  😀😀  " })).toBe(2);
+});

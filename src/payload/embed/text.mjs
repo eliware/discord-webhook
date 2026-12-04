@@ -1,4 +1,4 @@
-const stringLength = (value) => (typeof value === "string" ? value.length : 0);
+const stringLength = (value) => (typeof value === "string" ? Array.from(value.trim()).length : 0);
 
 function getEmbedTextLength(embed) {
   return (

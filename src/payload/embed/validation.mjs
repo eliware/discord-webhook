@@ -7,7 +7,7 @@ function validateEmbed(embed, index) {
     if (value !== undefined && typeof value !== "string") {
       throw new Error(`Discord embed ${index + 1} ${name} must be a string.`);
     }
-    if (typeof value === "string" && value.length > limit) {
+    if (typeof value === "string" && Array.from(value.trim()).length > limit) {
       throw new Error(`Discord embed ${index + 1} ${name} exceeds ${limit} characters.`);
     }
   };

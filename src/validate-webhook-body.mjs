@@ -10,7 +10,7 @@ function validateWebhookBody(body) {
   if (body.content !== undefined && typeof body.content !== "string") {
     throw new Error("Discord webhook content must be a string.");
   }
-  if (body.content !== undefined && body.content.length > DISCORD_LIMITS.content) {
+  if (body.content !== undefined && Array.from(body.content).length > DISCORD_LIMITS.content) {
     throw new Error(`Discord webhook content exceeds ${DISCORD_LIMITS.content} characters.`);
   }
   const embeds = validateEmbeds(body.embeds);

@@ -28,3 +28,9 @@ test("rejects invalid embed text types and lengths", () => {
     /field 1 value exceeds 1024/,
   );
 });
+
+test("counts Unicode code points after trimming embed text", () => {
+  expect(() => validateEmbed({ title: "😀".repeat(256) }, 0)).not.toThrow();
+  expect(() => validateEmbed({ title: "😀".repeat(257) }, 0)).toThrow(/title exceeds 256/);
+  expect(() => validateEmbed({ title: `${" ".repeat(20)}${"x".repeat(256)}` }, 0)).not.toThrow();
+});
