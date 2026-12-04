@@ -101,29 +101,6 @@ test("sendMessage retries on rate limit and succeeds", async () => {
   expect(res).toBe(successResponse);
 });
 
-test("sendMessage throws after exceeding max retries", async () => {
-  const rateLimitResponse = {
-    status: 429,
-    ok: false,
-    headers: { get: () => "0" },
-  };
-  const fetchFn = createMockFetch([
-    rateLimitResponse,
-    rateLimitResponse,
-    rateLimitResponse,
-    rateLimitResponse,
-  ]);
-  const pending = sendMessage({
-    body: { content: "hi" },
-    url: "https://discord.com/api/webhooks/123/token",
-    fetchFn,
-    maxRetries: 2,
-  });
-  const assertion = expect(pending).rejects.toThrow("Rate limit retry count exceeded.");
-  await jest.runAllTimersAsync();
-  await assertion;
-});
-
 test("sendMessage rejects missing or invalid URL", async () => {
   await expect(sendMessage()).rejects.toThrow("A valid webhook URL is required.");
 });

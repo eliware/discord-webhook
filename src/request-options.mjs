@@ -1,9 +1,6 @@
-import validateWebhookUrl from "./request-options/webhook-url.mjs";
-
 const MAX_RETRIES = 10;
 
-function validateOptions({ body, url, maxRetries, fetchFn, timeoutMs, signal }) {
-  validateWebhookUrl(url);
+function validateOptions({ body, maxRetries, fetchFn, timeoutMs, signal }) {
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     throw new Error("A valid body object is required.");
   }

@@ -1,6 +1,7 @@
 import validateWebhookBody from "./validate-webhook-body.mjs";
 import requestWithRetries from "./webhook/request.mjs";
 import validateOptions from "./request-options.mjs";
+import validateWebhookUrl from "./request-options/webhook-url.mjs";
 import addQueryOptions from "./webhook/query-options.mjs";
 import writeLog from "./logging.mjs";
 
@@ -20,6 +21,7 @@ async function sendMessage({
   logger,
 } = {}) {
   writeLog(logger, "silly", "webhook.message.received", { operation: "sendMessage" });
+  validateWebhookUrl(url);
   validateOptions({ body, url, maxRetries, fetchFn, timeoutMs, signal });
   validateWebhookBody(body);
   const target = new URL(url);

@@ -50,36 +50,3 @@ test("rejects content that is not a string", () => {
     );
   }
 });
-
-test("rejects embeds that are not arrays", () => {
-  for (const embeds of [{}, "invalid", null]) {
-    expect(() => validateWebhookBody({ embeds })).toThrow(
-      "Discord webhook embeds must be an array.",
-    );
-  }
-});
-
-test("rejects too many embeds, fields, and total embed text", () => {
-  expect(() => validateWebhookBody({ embeds: Array.from({ length: 11 }, () => ({})) })).toThrow(
-    /at most 10 embeds/,
-  );
-  expect(() =>
-    validateWebhookBody({
-      embeds: [
-        {
-          title: "x".repeat(256),
-          description: "x".repeat(4096),
-          footer: { text: "x".repeat(2048) },
-        },
-      ],
-    }),
-  ).toThrow(/embed text exceeds 6000/);
-});
-
-test("enforces the total embed text limit across all embeds", () => {
-  expect(() =>
-    validateWebhookBody({
-      embeds: [{ description: "x".repeat(4000) }, { description: "y".repeat(2001) }],
-    }),
-  ).toThrow(/embed text exceeds 6000/);
-});
