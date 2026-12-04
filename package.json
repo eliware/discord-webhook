@@ -1,6 +1,6 @@
 {
   "name": "@eliware/discord-webhook",
-  "version": "16.0.0",
+  "version": "17.0.0",
   "type": "module",
   "description": "A simple, promise-based Discord webhook sender for Node.js with built-in rate limit handling.",
   "keywords": [
@@ -47,7 +47,7 @@
     "@eliware/common": "^16.0.0"
   },
   "devDependencies": {
-    "@eliware/test": "^16.0.0",
+    "@eliware/test": "^17.0.0",
     "typescript": "^7.0.2"
   },
   "jest": {

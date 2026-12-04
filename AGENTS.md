@@ -2,15 +2,15 @@
 
 ## Project
 
-Build `@eliware/discord-webhook` for Eliware.
+See README.md for the repository purpose, owner, scope, and boundaries.
 
 ## Scope and boundaries
 
-Keep repository requirements in `specs/directives.yaml`.
+Keep repository requirements in specs/directives.yaml.
 
 ## Layout
 
-Use `README.md` and `specs/README.md` to find maintained files.
+Use README.md and specs/README.md to find maintained files.
 
 ## Development
 
@@ -24,6 +24,8 @@ Run `npm run lint` for lint checks.
 Run `npm run audit` for dependency checks.
 Run `npm run format` to format files.
 Run `npm run format:check` to check formatting.
+
+Run `npm run pack` to check package contents.
 
 ## Security
 
@@ -39,8 +41,5 @@ Run focused tests first during development.
 Run one test file with `npm test -- tests/path/to/example.test.mjs`.
 Run multiple test files with `npm test -- tests/path/to/first.test.mjs tests/path/to/second.test.mjs`.
 Prevent repeated full-suite runs during development.
-Run the full `npm test` suite for final validation before a commit, milestone, or release.
-
-## npm publication
-
-Run `npm run pack` to check package contents. Publish only after approved release steps.
+Run the full `npm test` suite for final validation before a commit.
+Run the full `npm test` suite for final validation before a milestone or release.

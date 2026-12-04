@@ -1,5 +1,11 @@
 # Release Notes
 
+## 17.0.0 — 2026-12-04
+
+### Changed
+
+- Upgrade `@eliware/test` to 17.0.0, refresh npm dependencies, and set package and directive versions to 17.0.0 and 17.0.
+
 ## 16.0.0 — 2026-12-01
 
 ### Changed
