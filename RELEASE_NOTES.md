@@ -4,7 +4,23 @@
 
 ### Changed
 
-- Upgrade `@eliware/test` to 17.0.0, refresh npm dependencies, and set package and directive versions to 17.0.0 and 17.0.
+- Upgrade `@eliware/common` and `@eliware/test` to 17.0.0, refresh npm dependencies, and set package and directive versions to 17.0.0 and 17.0.
+- Count Unicode code points for message content and embed text.
+- Exclude leading and trailing whitespace when you count embed text for limits.
+- Separate URL validation, payload checks, and response handling into focused modules.
+- Document shell commands and versioned webhook URL paths.
+
+### Fixed
+
+- Reject whitespace-only message content before making a request.
+
+### Breaking changes
+
+- Require TypeScript callers to pass request options to `sendMessage`.
+
+### Migration
+
+- Pass an options object with a `body` field to `sendMessage`.
 
 ## 16.0.0 — 2026-12-01
 
