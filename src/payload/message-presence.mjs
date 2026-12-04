@@ -1,5 +1,5 @@
 function validateMessagePresence(body, embeds) {
-  const hasContent = body.content !== undefined && body.content.length > 0;
+  const hasContent = typeof body.content === "string" && body.content.trim().length > 0;
   const hasEmbeds = embeds.length > 0;
   const hasComponents = Array.isArray(body.components) && body.components.length > 0;
   const hasPoll = body.poll !== undefined && body.poll !== null;
