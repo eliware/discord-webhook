@@ -57,8 +57,9 @@ Discord returns an empty `204` response when `wait` is `false`.
 The default value is `false`. The function returns the native `Response` object for each `2xx` response.
 Call `response.json()` to read the created message when `wait` is `true`.
 
-The function rejects with an `Error` when local validation fails, the request fails, or Discord returns an HTTP error.
-Catch the error when the application must show a failure message.
+The function reports failure when local validation fails, a request fails, or Discord returns an HTTP error.
+Local validation and HTTP errors use `Error` objects. A custom `fetchFn` can fail with any value, and the package passes that value through unchanged.
+Check each caught value before you read its properties.
 
 The package sends a `POST` request with a JSON body. It does not create a Discord client or keep a connection open.
 Read the response body only when `wait` is `true`. Discord returns an empty response by default.
