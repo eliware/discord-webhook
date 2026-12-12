@@ -2,7 +2,7 @@
 
 ## @eliware/discord-webhook [![npm](https://img.shields.io/npm/v/@eliware/discord-webhook)](https://www.npmjs.com/package/@eliware/discord-webhook) [![License](https://img.shields.io/github/license/eliware/discord-webhook)](https://github.com/eliware/discord-webhook/blob/main/LICENSE) [![CI](https://github.com/eliware/discord-webhook/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/discord-webhook/actions/workflows/ci.yaml)
 
-A simple, promise-based Discord webhook sender for Node.js with built-in rate limit handling.
+Node.js library that sends Discord webhook messages and retries requests when rate limits apply.
 
 ## Table of Contents
 

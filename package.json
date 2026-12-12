@@ -1,18 +1,16 @@
 {
   "name": "@eliware/discord-webhook",
-  "version": "18.0.0",
+  "version": "19.0.0",
   "type": "module",
-  "description": "A simple, promise-based Discord webhook sender for Node.js with built-in rate limit handling.",
+  "description": "Node.js library that sends Discord webhook messages and retries requests when rate limits apply.",
   "keywords": [
     "discord",
-    "webhook",
-    "discord-webhook",
+    "webhooks",
     "nodejs",
-    "rate-limit",
+    "rate-limiting",
+    "retries",
     "esm",
-    "typescript",
-    "promise",
-    "fetch"
+    "typescript"
   ],
   "private": false,
   "publishConfig": {
@@ -44,10 +42,10 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^18.0.0"
+    "@eliware/common": "^19.0.0"
   },
   "devDependencies": {
-    "@eliware/test": "^18.0.0",
+    "@eliware/test": "^19.0.0",
     "typescript": "^7.0.2"
   },
   "jest": {

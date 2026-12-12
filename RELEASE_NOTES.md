@@ -1,5 +1,13 @@
 # Release Notes
 
+## 19.0.0 — 2026-12-12
+
+### Changed
+
+- Upgrade `@eliware/common` and `@eliware/test` to 19.0.0 and refresh npm dependencies.
+- Update package metadata to the approved description and keywords.
+- Set package and directive versions to 19.0.0 and 19.0.
+
 ## 18.0.0 — 2026-12-11
 
 ### Changed
