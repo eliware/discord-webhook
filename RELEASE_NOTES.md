@@ -4,9 +4,9 @@
 
 ### Changed
 
-- Upgrade `@eliware/common` and `@eliware/test` to 19.0.0 and refresh npm dependencies.
-- Update package metadata to the approved description and keywords.
-- Set package and directive versions to 19.0.0 and 19.0.
+- Update package metadata with the approved description and keywords.
+- Clarify that custom fetch failures pass values other than `Error` objects through unchanged.
+- Upgrade the public logger type dependency to `@eliware/common` 19.0.0.
 
 ## 18.0.0 — 2026-12-11
 
