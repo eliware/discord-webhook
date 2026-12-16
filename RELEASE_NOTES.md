@@ -4,7 +4,7 @@
 
 ### Changed
 
-- Upgrade the shared dependencies to 19.2.0 and constrain the test harness dependencies.
+- Require `@eliware/common` 19.2.0 for the public logger type.
 
 ### Fixed
 
