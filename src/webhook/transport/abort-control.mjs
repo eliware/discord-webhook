@@ -1,3 +1,5 @@
+const MAX_TIMER_DELAY = 2_147_483_647;
+
 function createAbortControl(timeoutMs, callerSignal) {
   const controller = new AbortController();
   let rejectAbort;
@@ -9,7 +11,17 @@ function createAbortControl(timeoutMs, callerSignal) {
     };
     controller.signal.addEventListener("abort", rejectAbort, { once: true });
   });
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let timer;
+  let remaining = timeoutMs;
+  const schedule = () => {
+    const delay = Math.min(remaining, MAX_TIMER_DELAY);
+    timer = setTimeout(() => {
+      remaining -= delay;
+      if (remaining > 0) schedule();
+      else controller.abort();
+    }, delay);
+  };
+  schedule();
   const onAbort = () => controller.abort();
   if (callerSignal?.aborted) controller.abort();
   else callerSignal?.addEventListener("abort", onAbort, { once: true });

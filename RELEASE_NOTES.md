@@ -6,6 +6,10 @@
 
 - Upgrade the shared dependencies to 19.2.0 and constrain the test harness dependencies.
 
+### Fixed
+
+- Fix request timeouts for values above 2147483647 milliseconds.
+
 ## 19.0.0 — 2026-12-12
 
 ### Changed
