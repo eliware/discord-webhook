@@ -1,5 +1,11 @@
 # Release Notes
 
+## 19.2.0 — 2026-12-16
+
+### Changed
+
+- Upgrade the shared dependencies to 19.2.0 and constrain the test harness dependencies.
+
 ## 19.0.0 — 2026-12-12
 
 ### Changed
