@@ -1,4 +1,4 @@
-version: "21.0"
+version: "23.0"
 description: Defines requirements for the Discord webhook library.
 directives:
   - id: E-201.0
