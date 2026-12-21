@@ -5,7 +5,7 @@
 ### Changed
 
 - Upgrade @eliware/common and @eliware/test to 24.0.0.
-- Remove the explicit iles property from DiscordMessage. The package does not upload files.
+- Remove the explicit `files` property from `DiscordMessage`. The package does not upload files.
 
 ## 23.0.0 — 2026-12-18
 
