@@ -21,7 +21,6 @@ export interface DiscordMessage {
     roles?: string[];
     replied_user?: boolean;
   };
-  files?: unknown[];
   [key: string]: unknown;
 }
 export interface SendMessageParams {
