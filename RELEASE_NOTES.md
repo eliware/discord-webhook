@@ -1,5 +1,12 @@
 # Release Notes
 
+## 25.0.0 — 2026-12-22
+
+### Changed
+
+- Upgrade @eliware/common and @eliware/test to 25.0.0.
+- Limit platform guidance to Enterprise Linux.
+
 ## 24.0.0 — 2026-12-18
 
 ### Changed

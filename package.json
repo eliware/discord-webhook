@@ -1,6 +1,6 @@
 {
   "name": "@eliware/discord-webhook",
-  "version": "24.0.0",
+  "version": "25.0.0",
   "type": "module",
   "description": "Node.js library that sends Discord webhook messages and retries requests when rate limits apply.",
   "keywords": [
@@ -42,10 +42,10 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^24.0.0"
+    "@eliware/common": "^25.0.0"
   },
   "devDependencies": {
-    "@eliware/test": "^24.0.0",
+    "@eliware/test": "^25.0.0",
     "typescript": "^7.1.2"
   },
   "jest": {
@@ -112,7 +112,7 @@
   "overrides": {
     "@eliware/test": {
       "glob": "14.0.9",
-      "minimatch": "11.0.18"
+      "minimatch": "11.0.21"
     }
   }
 }

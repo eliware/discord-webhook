@@ -17,16 +17,10 @@ Set `DISCORD_WEBHOOK` in the shell or runtime that starts your Node.js applicati
 The package reads this variable when `sendMessage` does not receive a `url` option.
 The package does not read `.env` files. Use your runtime or a separate environment-file package to load them.
 
-On macOS or Linux, set the variable in the shell before you start the application:
+On Enterprise Linux, set the variable in the shell before you start the application:
 
 ```sh
 export DISCORD_WEBHOOK='https://discord.com/api/webhooks/your-webhook-id/your-webhook-token'
-```
-
-On PowerShell, set the variable before you start the application:
-
-```powershell
-$env:DISCORD_WEBHOOK = "https://discord.com/api/webhooks/your-webhook-id/your-webhook-token"
 ```
 
 Replace the placeholder values with the URL that Discord generated for your webhook.
