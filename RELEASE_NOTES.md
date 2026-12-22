@@ -4,7 +4,8 @@
 
 ### Fixed
 
-- Reject invalid retry dates and ignore URL query values for omitted webhook options.
+- Reject invalid HTTP retry dates that the date parser normalizes.
+- Ignore `wait` and `thread_id` URL values when the corresponding options are missing.
 
 ### Changed
 

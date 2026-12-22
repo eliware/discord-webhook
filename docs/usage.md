@@ -102,6 +102,7 @@ Pass one object to `sendMessage`.
 
 Use the URL that Discord generated for the webhook. The package accepts only HTTPS URLs on `discord.com` with the webhook API path.
 The path may include an API version segment, such as `/api/vN/webhooks/{id}/{token}`.
+The package ignores `wait` and `thread_id` values in the URL. Set the `wait` and `threadId` options to control these values.
 
 ## Logging
 
@@ -196,7 +197,7 @@ The function returns `true` when the checks pass. It throws an `Error` when a ch
 | Combined text for all embeds | 6,000 characters |
 
 The local check counts Unicode code points for message content and embed text.
-It removes leading and trailing whitespace from embed text before it checks Discord embed limits.
+It excludes leading and trailing whitespace from embed text counts. The package sends the full text to Discord.
 
 The local check requires a string for `content` when you include it.
 It requires an array for `embeds` and an array for `fields` when you include them.
