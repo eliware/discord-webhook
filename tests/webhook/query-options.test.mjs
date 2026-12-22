@@ -14,3 +14,11 @@ test("keeps the URL when no query options are set", () => {
   addQueryOptions(target, {});
   expect(target.toString()).toBe("https://test/hook");
 });
+
+test("removes URL values for omitted options", () => {
+  const target = new URL("https://test/hook?wait=true&thread_id=42&other=keep");
+  addQueryOptions(target, {});
+  expect(target.searchParams.has("wait")).toBe(false);
+  expect(target.searchParams.has("thread_id")).toBe(false);
+  expect(target.searchParams.get("other")).toBe("keep");
+});

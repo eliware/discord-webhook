@@ -20,6 +20,7 @@ function validateRetryDate({ weekday, day, month, year, time }) {
   if (
     parsed.getUTCDate() !== day ||
     parsed.getUTCFullYear() !== year ||
+    parsed.toUTCString().slice(8, 11) !== month ||
     WEEKDAYS.get(parsed.toUTCString().slice(0, 3)) !== weekdayName
   ) {
     return null;

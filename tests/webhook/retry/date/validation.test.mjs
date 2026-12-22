@@ -22,6 +22,7 @@ test.each([
   { time: "07:28:60" },
   { month: "Foo" },
   { day: 31, month: "Feb" },
+  { weekday: "Sat", day: 31, month: "Apr", year: 2022 },
   { year: 99 },
   { weekday: "Tue" },
 ])("rejects invalid date part: %o", (parts) => {

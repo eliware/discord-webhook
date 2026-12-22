@@ -2,6 +2,10 @@
 
 ## 25.0.0 — 2026-12-22
 
+### Fixed
+
+- Reject invalid retry dates and ignore URL query values for omitted webhook options.
+
 ### Changed
 
 - Upgrade @eliware/common and @eliware/test to 25.0.0.
