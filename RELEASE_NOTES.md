@@ -1,5 +1,11 @@
 # Release Notes
 
+## 25.0.1 — 2026-12-22
+
+### Security
+
+- Require @eliware/common 25.0.1 for credential redaction.
+
 ## 25.0.0 — 2026-12-22
 
 ### Fixed
