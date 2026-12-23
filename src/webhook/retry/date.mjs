@@ -5,8 +5,8 @@ import validateRetryDate from "./date/validation.mjs";
 
 function parseRetryDate(value) {
   if (typeof value !== "string") return null;
-  const currentYear = new Date(Date.now()).getUTCFullYear();
-  const parts = parseImfFixdate(value) ?? parseRfc850(value, currentYear) ?? parseAsctime(value);
+  const currentDate = new Date(Date.now());
+  const parts = parseImfFixdate(value) ?? parseRfc850(value, currentDate) ?? parseAsctime(value);
   if (!parts) return null;
   return validateRetryDate(parts);
 }

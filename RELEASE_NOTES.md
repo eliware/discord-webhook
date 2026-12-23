@@ -2,6 +2,10 @@
 
 ## 25.0.1 — 2026-12-22
 
+### Fixed
+
+- Correct RFC 850 retry dates at the 50-year boundary.
+
 ### Security
 
 - Require @eliware/common 25.0.1 for credential redaction.
