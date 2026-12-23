@@ -214,6 +214,8 @@ The package retries HTTP 429 rate-limit responses a maximum of `maxRetries` time
 The first request does not count as a retry. The package does not retry other HTTP errors.
 The package reads the `Retry-After` response header as seconds or an HTTP date.
 An HTTP date gives a date and time in the standard HTTP format.
+
+For RFC 850 dates, the package interprets dates more than 50 years in the future as dates in the previous century.
 If that value is missing or invalid, the package reads `retry_after` from the response body.
 
 The package waits for the full interval that Discord provides.
