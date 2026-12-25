@@ -209,7 +209,7 @@
 - Group request, response, and transport code under `src/webhook/` with matching tests.
 - Use the canonical npm workflow. Validate version tags before publication and publish with provenance.
 - Use checkout v7 and full Git history in validation workflows.
-- Use `git pull` in the Knit deployment workflow.
+- Use `git pull` in the knit deployment workflow.
 - Use the complete Discord webhook route in `.env.example`.
 - Align repository guidance, the README, user guides, and example with the current package behavior.
 
