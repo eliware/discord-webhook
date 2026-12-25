@@ -229,8 +229,8 @@ The timeout does not cover later reads from a 2xx response body or time spent wa
 
 The package throws `Webhook request timed out.` when the timeout ends the request.
 The package throws `Webhook request aborted.` when the caller cancels before or during a request.
-The package includes the HTTP status and response text in errors for other HTTP errors, when available.
-Network errors from `fetch` can also reject the request. The package does not convert them to a package-specific error.
+The package includes the HTTP status in other HTTP errors. It omits response text.
+When `fetch` fails, the package throws `Webhook request failed.` and omits the fetch error text.
 
 ## Use a custom fetch function
 
