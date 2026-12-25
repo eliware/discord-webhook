@@ -1,10 +1,11 @@
-version: "25.0"
+version: "26.0"
 description: Defines requirements for the Discord webhook library.
 directives:
   - id: E-201.0
     dos:
       - Send messages through the Discord webhook API.
-      - Accept only HTTPS URLs on discord.com with the Discord webhook API path.
+      - Accept any valid HTTPS webhook URL by default.
+      - Send requests to the configured host and path.
       - Check message limits before each network request.
     donts:
       - Do not expose webhook credentials in source or logs.

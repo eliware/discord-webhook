@@ -13,7 +13,7 @@ test("accepts a successful response when ok is absent", async () => {
 
 test("classifies an unsuccessful response when ok is absent", async () => {
   const response = { status: 199, text: async () => "" };
-  await expect(readResponse(response)).rejects.toThrow("Discord webhook request failed (199)");
+  await expect(readResponse(response)).rejects.toThrow("Webhook request failed (199).");
 });
 
 test("returns retry delay from the rate limit header", async () => {
@@ -42,16 +42,14 @@ test("preserves abort errors while reading a rate limit response body", async ()
   });
 });
 
-test("includes an HTTP error response body in the error", async () => {
-  const response = { status: 400, ok: false, text: async () => "bad payload" };
-  await expect(readResponse(response)).rejects.toThrow(
-    "Discord webhook request failed (400): bad payload",
-  );
+test("omits an HTTP error response body", async () => {
+  const response = { status: 400, ok: false, text: async () => "private webhook token" };
+  await expect(readResponse(response)).rejects.toThrow("Webhook request failed (400).");
 });
 
 test("reports an HTTP error without a response body", async () => {
   const response = { status: 500, ok: false, text: async () => "" };
-  await expect(readResponse(response)).rejects.toThrow("Discord webhook request failed (500)");
+  await expect(readResponse(response)).rejects.toThrow("Webhook request failed (500).");
 });
 
 test("reports an HTTP error when reading the response body fails", async () => {
@@ -62,5 +60,5 @@ test("reports an HTTP error when reading the response body fails", async () => {
       throw new Error("body read failed");
     },
   };
-  await expect(readResponse(response)).rejects.toThrow("Discord webhook request failed (400)");
+  await expect(readResponse(response)).rejects.toThrow("Webhook request failed (400).");
 });

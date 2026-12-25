@@ -23,7 +23,7 @@ async function requestOnce(target, { body, fetchFn, timeoutMs, signal, logger })
     });
     if (signal?.aborted) throw new Error("Webhook request aborted.");
     if (error?.name === "AbortError") throw new Error("Webhook request timed out.");
-    throw error;
+    throw new Error("Webhook request failed.");
   } finally {
     abortControl.cleanup();
   }

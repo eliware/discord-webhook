@@ -1,5 +1,15 @@
 # Release Notes
 
+## 26.0.0 — 2026-12-25
+
+### Changed
+
+- Accept valid HTTPS webhook URLs for Discord and custom endpoints.
+- Send requests to the configured host and path, and document custom HTTPS endpoints.
+- Omit request error text and response text from thrown errors.
+- Upgrade `@eliware/common` and `@eliware/test` to 26.0.0.
+- Set package and directive versions to 26.0.0 and 26.0.
+
 ## 25.0.1 — 2026-12-22
 
 ### Fixed

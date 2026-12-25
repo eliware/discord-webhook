@@ -29,16 +29,16 @@ test("maps an abort error to the timeout error", async () => {
   ).rejects.toThrow("Webhook request timed out.");
 });
 
-test("passes through non-abort request errors", async () => {
+test("hides request error text", async () => {
   await expect(
     requestOnce(new URL("https://example.com"), {
       body: {},
       fetchFn: async () => {
-        throw new Error("network failed");
+        throw new Error("network failed: https://example.com/private-token");
       },
       timeoutMs: 1000,
     }),
-  ).rejects.toThrow("network failed");
+  ).rejects.toThrow("Webhook request failed.");
 });
 
 test("logs a safe error type when fetch rejects with a non-error value", async () => {
@@ -52,7 +52,7 @@ test("logs a safe error type when fetch rejects with a non-error value", async (
       timeoutMs: 1000,
       logger: { error },
     }),
-  ).rejects.toBe("private failure");
+  ).rejects.toThrow("Webhook request failed.");
   expect(error).toHaveBeenCalledWith("webhook.request.failed", { errorType: "UnknownError" });
   expect(JSON.stringify(error.mock.calls)).not.toContain("private failure");
 });
@@ -70,7 +70,7 @@ test("does not log an error name that could contain sensitive data", async () =>
       timeoutMs: 1000,
       logger: { error: logError },
     }),
-  ).rejects.toBe(error);
+  ).rejects.toThrow("Webhook request failed.");
   expect(logError).toHaveBeenCalledWith("webhook.request.failed", { errorType: "Error" });
   expect(JSON.stringify(logError.mock.calls)).not.toContain("private token");
   expect(JSON.stringify(logError.mock.calls)).not.toContain("private failure");

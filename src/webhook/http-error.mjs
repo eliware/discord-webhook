@@ -1,15 +1,12 @@
 import readBody from "./body-reader.mjs";
 
 async function throwHttpError(response, signal) {
-  let detail = "";
   try {
-    detail = await readBody(response, signal);
+    await readBody(response, signal);
   } catch (error) {
     if (error?.name === "AbortError") throw error;
   }
-  throw new Error(
-    `Discord webhook request failed (${response.status})${detail ? `: ${detail}` : ""}`,
-  );
+  throw new Error(`Webhook request failed (${response.status}).`);
 }
 
 export default throwHttpError;

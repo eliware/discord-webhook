@@ -105,12 +105,26 @@ test("sendMessage rejects missing or invalid URL", async () => {
   await expect(sendMessage()).rejects.toThrow("A valid webhook URL is required.");
 });
 
-test("sendMessage rejects an untrusted host or webhook path before sending the body", async () => {
+test("sendMessage posts the expected JSON to a custom HTTPS endpoint", async () => {
+  const response = { status: 204, ok: true };
+  const fetchFn = jest.fn(async () => response);
+  const body = { content: "fixture message" };
+  await expect(
+    sendMessage({ body, url: "https://updater.example/hooks/discord", fetchFn }),
+  ).resolves.toBe(response);
+  expect(fetchFn).toHaveBeenCalledWith(
+    "https://updater.example/hooks/discord",
+    expect.objectContaining({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }),
+  );
+});
+
+test("sendMessage rejects malformed or non-HTTPS URLs before sending the body", async () => {
   const fetchFn = jest.fn();
-  for (const url of [
-    "https://example.com/api/webhooks/123/token",
-    "https://discord.com/messages/123/token",
-  ]) {
+  for (const url of ["https://", "http://updater.example/hooks/discord", "file:///tmp/webhook"]) {
     await expect(sendMessage({ body: { content: "private" }, url, fetchFn })).rejects.toThrow(
       "A valid webhook URL is required.",
     );
