@@ -13,20 +13,20 @@ Use a `.mjs` file or set `"type": "module"` in your `package.json`.
 ## The webhook URL error appears
 
 Set `DISCORD_WEBHOOK` before the application starts, or pass the URL with the `url` option.
-Use an absolute URL with the `https:` scheme for Discord webhooks.
-Check that the URL contains the correct webhook ID and token. Keep the URL secret.
+Use an absolute HTTPS URL for the configured webhook endpoint.
+Check that the URL targets the intended host and path. Keep the URL secret.
 
 ## The local body check fails
 
 Pass a message object as the `body` option. Do not pass a string, `null`, or an array.
 Check the content and embed limits in the [usage guide](usage.md).
-The local check does not validate every Discord field. Read the HTTP error when Discord rejects a field that the package does not check.
+The local check does not validate every message field. Check the HTTP status when the endpoint rejects a field that the package does not check.
 
-## Discord returns an HTTP error
+## The endpoint returns an HTTP error
 
-The error includes the HTTP status and response text when Discord provides them.
-Check the webhook URL, channel access, and message fields.
-Discord does not retry most HTTP errors. Fix the cause before you send the message again.
+The error includes the HTTP status. The package omits response text.
+Check the webhook URL, endpoint access, and message fields.
+The package does not retry most HTTP errors. Fix the cause before you send the message again.
 
 ## Discord reports a rate limit
 
