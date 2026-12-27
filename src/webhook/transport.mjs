@@ -16,7 +16,16 @@ async function requestOnce(target, { body, fetchFn, timeoutMs, signal, logger })
       }),
       abortControl.aborted,
     ]);
-    return await Promise.race([readResponse(response, abortControl.signal), abortControl.aborted]);
+    const result = await Promise.race([
+      readResponse(response, abortControl.signal),
+      abortControl.aborted,
+    ]);
+    if (abortControl.signal.aborted) {
+      const error = new Error("Request aborted.");
+      error.name = "AbortError";
+      throw error;
+    }
+    return result;
   } catch (error) {
     writeLog(logger, "error", "webhook.request.failed", {
       errorType: error instanceof Error ? "Error" : "UnknownError",

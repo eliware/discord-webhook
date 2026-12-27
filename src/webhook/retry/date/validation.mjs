@@ -12,9 +12,12 @@ function validateRetryDate({ weekday, day, month, year, time }) {
   const weekdayName = WEEKDAYS.get(weekday.slice(0, 3));
   const [hours, minutes, seconds] = time.split(":").map(Number);
   if (hours > 23 || minutes > 59 || seconds > 59) return null;
-  const date = Date.parse(
-    `${weekdayName}, ${String(day).padStart(2, "0")} ${month} ${year} ${time} GMT`,
-  );
+  const monthIndex = new Date(`${month} 1, 2000`).getMonth();
+  if (Number.isNaN(monthIndex)) return null;
+  const dateObject = new Date(0);
+  dateObject.setUTCFullYear(year, monthIndex, day);
+  dateObject.setUTCHours(hours, minutes, seconds, 0);
+  const date = dateObject.getTime();
   if (!Number.isFinite(date)) return null;
   const parsed = new Date(date);
   if (

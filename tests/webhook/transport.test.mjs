@@ -130,6 +130,39 @@ test("aborts an in-flight request from the caller signal", async () => {
   await assertion;
 });
 
+test("settles caller cancellation when a custom fetch ignores its signal", async () => {
+  const controller = new AbortController();
+  const pending = requestOnce(new URL("https://example.com"), {
+    body: {},
+    signal: controller.signal,
+    fetchFn: () => new Promise(() => {}),
+    timeoutMs: 1000,
+  });
+  const assertion = expect(pending).rejects.toThrow("Webhook request aborted.");
+  controller.abort();
+  await assertion;
+});
+
+test("rejects cancellation that occurs while a successful response is processed", async () => {
+  const controller = new AbortController();
+  const pending = requestOnce(new URL("https://example.com"), {
+    body: {},
+    signal: controller.signal,
+    fetchFn: async () => {
+      controller.abort();
+      return {
+        status: 204,
+        ok: true,
+        headers: {
+          get: () => null,
+        },
+      };
+    },
+    timeoutMs: 1000,
+  });
+  await expect(pending).rejects.toThrow("Webhook request aborted.");
+});
+
 test("aborts an in-flight response body read from the caller signal", async () => {
   const controller = new AbortController();
   const pending = requestOnce(new URL("https://example.com"), {

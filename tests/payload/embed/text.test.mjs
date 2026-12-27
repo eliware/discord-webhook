@@ -17,6 +17,6 @@ test("ignores non-string optional text", () => {
   expect(getEmbedTextLength({ title: 42, fields: [{ name: null, value: false }] })).toBe(0);
 });
 
-test("counts trimmed Unicode code points", () => {
-  expect(getEmbedTextLength({ title: "  😀😀  " })).toBe(2);
+test("counts transmitted Unicode code points", () => {
+  expect(getEmbedTextLength({ title: "  😀😀  " })).toBe(6);
 });

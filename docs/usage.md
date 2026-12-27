@@ -196,8 +196,7 @@ The function returns `true` when the checks pass. It throws an `Error` when a ch
 | Field value                  | 1,024 characters |
 | Combined text for all embeds | 6,000 characters |
 
-The local check counts Unicode code points for message content and embed text.
-It excludes leading and trailing whitespace from embed text counts. The package sends the full text to Discord.
+The local check counts Unicode code points for message content and embed text with leading and trailing whitespace.
 
 The local check requires a string for `content` when you include it.
 It requires an array for `embeds` and an array for `fields` when you include them.
