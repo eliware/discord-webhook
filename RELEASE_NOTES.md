@@ -6,6 +6,13 @@
 
 - Upgrade `@eliware/common` and `@eliware/test` to 27.0.0.
 
+### Fixed
+
+- Count leading and trailing whitespace in embed text limits.
+- Validate HTTP retry dates for years before 100.
+- Resolve cancelled requests when a custom fetch function ignores its abort signal.
+- Clarify response body handling for 2xx responses.
+
 ## 26.0.0 — 2026-12-25
 
 ### Changed
