@@ -56,7 +56,7 @@ Request errors omit request details and response text. Webhook URLs and credenti
 Check each caught error before you read its properties.
 
 The package sends a `POST` request with a JSON body. It does not create a Discord client or keep a connection open.
-Read the response body only when `wait` is `true`. Discord returns an empty response by default.
+Discord returns an empty response by default. Read the created message when `wait` is `true`.
 
 ## Public API
 
